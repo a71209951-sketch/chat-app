@@ -22,16 +22,18 @@ type ChatPageProps = {
 export function ChatPage({ turns, busy, layout, onAsk, onRegenerate }: ChatPageProps) {
   const { engineStatus } = useApp();
   const offline = engineStatus === 'disconnected';
-  const endRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
+  // 스크롤용 빈 요소를 두면 flex gap(25)이 하나 더 생겨 Figma 위치와 어긋나므로 scrollTop으로 처리
   useEffect(() => {
-    endRef.current?.scrollIntoView({ block: 'end' });
+    const el = listRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
   }, [turns]);
 
   return (
     <main className={styles.page}>
       <div className={styles.content}>
-        <div className={styles.conversation} aria-live="polite">
+        <div ref={listRef} className={styles.conversation} aria-live="polite">
           {turns.length === 0 && (
             <p className={['text-body-medium', styles.empty].join(' ')}>아직 대화가 없어요. 아래에 질문을 입력해 보세요.</p>
           )}
@@ -55,7 +57,6 @@ export function ChatPage({ turns, busy, layout, onAsk, onRegenerate }: ChatPageP
               />
             ),
           )}
-          <div ref={endRef} />
         </div>
         <Composer disabled={offline} busy={busy} onSubmit={(text) => onAsk(text)} />
       </div>

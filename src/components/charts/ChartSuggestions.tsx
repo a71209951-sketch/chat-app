@@ -3,6 +3,7 @@ import { Button } from '../Button/Button';
 import { Icon } from '../Icon/Icon';
 import type { ChartSuggestion } from '../../data/mockData';
 import { ChartByType } from './Charts';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import styles from './ChartSuggestions.module.css';
 
 export type ChartLayout = 'grid' | 'carousel' | 'accordion';
@@ -61,6 +62,7 @@ function ChartCarousel({ title, charts }: { title: string; charts: ChartSuggesti
   const [index, setIndex] = useState(0);
   const last = charts.length - 1;
   const regionId = useId();
+  const perView = useMediaQuery('(max-width: 720px)') ? 1 : 2;
 
   return (
     <section className={styles.carousel} aria-roledescription="carousel" aria-labelledby={`${regionId}-title`}>
@@ -92,7 +94,7 @@ function ChartCarousel({ title, charts }: { title: string; charts: ChartSuggesti
         </div>
       </div>
       <div className={styles.viewport}>
-        <div className={styles.track} style={{ transform: `translateX(calc(${-index} * ((100% - 10px) / 2 + 10px)))` }}>
+        <div className={styles.track} style={{ transform: `translateX(calc(${-index} * var(--slide-step)))` }}>
           {charts.map((c, i) => (
             <div
               key={c.id}
@@ -100,7 +102,7 @@ function ChartCarousel({ title, charts }: { title: string; charts: ChartSuggesti
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} / ${charts.length}`}
-              aria-hidden={i < index || i > index + 1}
+              aria-hidden={i < index || i > index + perView - 1}
             >
               <ChartCard chart={c} />
             </div>

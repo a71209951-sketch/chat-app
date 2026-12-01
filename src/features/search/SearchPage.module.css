@@ -107,9 +107,9 @@
   gap: var(--spacing-scale-10);
 }
 
-/* Figma: "1  설비 가동률" — 순번과 키워드 사이 공백 2칸 */
+/* Figma: "1  설비 가동률" — 순번과 키워드 사이 공백 2칸 (whitespace-pre) */
 .chip {
-  gap: 0.6em;
+  white-space: pre;
 }
 
 .grid {
@@ -129,5 +129,11 @@
 
   .searchBar {
     flex-wrap: wrap;
+    padding-left: var(--spacing-scale-15);
+  }
+
+  /* 입력칸이 너무 좁아지지 않도록 최소 폭을 두고 줄바꿈 */
+  .field {
+    flex: 1 1 140px;
   }
 }

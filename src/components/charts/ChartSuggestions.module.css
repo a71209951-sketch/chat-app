@@ -89,10 +89,18 @@
 }
 
 .track {
+  /* 한 칸 이동 거리: 카드 폭 + gap (데스크톱 2장 보기) */
+  --slide-step: calc((100% - 10px) / 2 + 10px);
   display: flex;
   gap: var(--spacing-scale-10);
   width: 100%;
   transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    transition: none;
+  }
 }
 
 .slide {
@@ -190,4 +198,36 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--spacing-scale-10);
+}
+
+/* 좁은 화면(디자인 미정의): 차트 카드 1열, 캐러셀 1장씩, 아코디언 본문 세로 배치 */
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .slide {
+    flex-basis: 100%;
+  }
+
+  .track {
+    --slide-step: calc(100% + 10px);
+  }
+
+  .accBody {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .accChart {
+    flex-basis: auto;
+    max-width: none;
+    width: 100%;
+  }
+
+  .accTitleGroup,
+  .cardHeader {
+    white-space: normal;
+    flex-wrap: wrap;
+  }
 }

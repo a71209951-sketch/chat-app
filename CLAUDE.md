@@ -67,6 +67,9 @@ src/
 
 ### 범위·결정 (2026-12-01)
 - 다크 모드: 토큰 값이 없어 제외. 토글은 `<html data-theme>`만 바꾼다. 추가 시 tokens.css에 `[data-theme='dark']` 블록 작성.
-- 반응형: 1440 데스크톱 기준, 콘텐츠 `max-width: 756px` 중앙 정렬. 720px 이하에서 카드 그리드 2열.
+- 반응형: 1440 데스크톱 기준, 콘텐츠 `max-width: 756px` 중앙 정렬. 720px 이하에서 카드 그리드 2열, 그래프 카드 1열, 캐러셀 1장씩, Composer·검색바 줄바꿈. 어떤 폭에서도 가로 스크롤·잘림이 없어야 한다.
+- 보더: Figma에서 보더가 레이아웃에 포함된 요소(Outlined 버튼, 카드)만 실제 `border`를 쓴다. 보더 없는 상태에서 나타나는 보더(Select 열림·비활성, hover)는 `box-shadow: inset`으로 그려 크기를 유지한다.
+- 검증 기록: [docs/verification-01.md](docs/verification-01.md)
+- 승인된 Figma와의 차이 (2026-12-01, 유지 결정): 검색 결과 2행 카드도 4열 그리드 폭 유지 · 캐러셀은 Figma 표기대로 4단계(4/4에서 1장 표시) · 보조 텍스트 #a2a4a7 그대로(대비 미달은 디자이너 결정 대기) · 모바일에서도 사이드바 76px 유지. 이 항목은 별도 지시 없이 바꾸지 않는다.
 - 채팅 그래프 제안: 그리드·캐러셀·아코디언 3안 모두 구현(`ChartSuggestions`의 `layout` prop).
 - `DevPanel`은 `import.meta.env.DEV`에서만 렌더링되는 Figma 외 도구다. 프로덕션 UI에 넣지 않는다.

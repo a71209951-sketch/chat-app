@@ -4,7 +4,9 @@
   justify-content: space-between;
   align-items: flex-start;
   min-width: 0;
-  height: 112px;
+  /* Figma 112 고정. 좁은 화면에서 문구가 줄바꿈되면 늘어나도록 min-height */
+  min-height: 112px;
+  gap: var(--spacing-scale-10);
   padding: var(--spacing-scale-15);
   background: var(--surface-neutral-secondary);
   border: 1px solid var(--border-neutral-primary);

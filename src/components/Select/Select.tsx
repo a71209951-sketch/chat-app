@@ -58,7 +58,7 @@ export function Select<T extends string>({
           styles[size],
           styles[shape],
           open ? styles.open : '',
-          shape === 'ghost' ? 'text-label-small' : size === 'medium' ? 'text-body-medium' : 'text-body-small',
+          size === 'medium' ? 'text-body-medium' : 'text-body-small',
         ].join(' ')}
         aria-haspopup="listbox"
         aria-expanded={open}

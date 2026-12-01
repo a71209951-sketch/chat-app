@@ -219,9 +219,8 @@ function KeywordSection({ title, onPick }: { title: string; onPick: (keyword: st
       <ol className={styles.chips}>
         {POPULAR_KEYWORDS.map((k, i) => (
           <li key={k}>
-            <Button variant="outlined" size="small" className={styles.chip} onClick={() => onPick(k)}>
-              <span>{i + 1}</span>
-              <span>{k}</span>
+            <Button variant="outlined" size="small" className={styles.chip} aria-label={`${i + 1}위 ${k}`} onClick={() => onPick(k)}>
+              {`${i + 1}  ${k}`}
             </Button>
           </li>
         ))}

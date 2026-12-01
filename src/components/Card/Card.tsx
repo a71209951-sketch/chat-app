@@ -37,7 +37,7 @@ export function Card({ lines, icon, onClick, disabled, muted, className }: CardP
 
   if (onClick) {
     return (
-      <button type="button" className={cls} onClick={onClick} disabled={disabled}>
+      <button type="button" className={cls} onClick={onClick} disabled={disabled} aria-label={lines.join(' ')}>
         {content}
       </button>
     );
