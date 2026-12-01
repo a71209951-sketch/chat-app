@@ -1,0 +1,37 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-scale-15);
+  width: 100%;
+  padding: var(--spacing-scale-25);
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control-full);
+  background: var(--surface-neutral-tertiary);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-scale-05);
+  text-align: center;
+}
+
+.title {
+  color: var(--foreground-neutral-primary);
+}
+
+.description {
+  color: var(--foreground-neutral-tertiary);
+}

@@ -1,0 +1,15 @@
+.toggle {
+  position: relative;
+  width: 60px;
+  height: 28px;
+  border-radius: var(--radius-control-full);
+  flex-shrink: 0;
+}
+
+/* Default SVG는 노브 그림자 때문에 높이 29 (Figma inset 0 0 -3.57% 0) */
+.image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}

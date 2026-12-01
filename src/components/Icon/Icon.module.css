@@ -1,0 +1,11 @@
+.icon {
+  display: block;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+/* #6A6E72 → #A2A4A7 근사 (Figma에 disabled 변형이 없는 아이콘) */
+.approxDisabled {
+  opacity: 0.6;
+}

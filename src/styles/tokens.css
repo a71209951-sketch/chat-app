@@ -1,0 +1,63 @@
+/*
+ * Figma Variables → CSS custom properties (1:1 이름 유지).
+ * 출처: Figma 파일 g3lI51s2q7up6iJbFIhxOE, get_variable_defs (2026-12-01).
+ * 다크 모드 값은 Figma에 없어 1차 범위에서 제외. [data-theme='dark'] 블록을 추가해 확장한다.
+ */
+:root {
+  /* Surface */
+  --surface-neutral-primary: #f4f6f9;
+  --surface-neutral-secondary: #ffffff;
+  --surface-neutral-tertiary: #f1f4f8;
+  --surface-neutral-strong: #6a6e72;
+  --surface-neutral-strong-inverse: #2b3444;
+  --surface-neutral-inverse: #1a1a1a;
+  --surface-brand-primary: #5b3fe8;
+  --surface-success-primary: #2e7d51;
+
+  /* Foreground */
+  --foreground-neutral-primary: #1c1c1c;
+  --foreground-neutral-secondary: #6a6e72;
+  --foreground-neutral-tertiary: #a2a4a7;
+  --foreground-neutral-inverse: #ffffff;
+  --foreground-primary-gradation-highlight-from: #a13d99;
+  --foreground-primary-gradation-highlight-to: #7042db;
+  --foreground-primary-gradation-heading-from: #121212;
+  --foreground-primary-gradation-heading-via: #241c52;
+  --foreground-primary-gradation-heading-to: #5733eb;
+
+  /* Border */
+  --border-neutral-primary: #dae3ef;
+  --border-neutral-secondary: #eaeaea;
+  --border-neutral-strong: #c2cddd;
+
+  /* Icon */
+  --icon-neutral-secondary: #6a6e72;
+  --icon-neutral-tertiary: #a2a4a7;
+  --icon-neutral-inverse: #ffffff;
+  --icon-neutral-on-strong: #f1f4f8;
+
+  /* Spacing */
+  --spacing-scale-05: 5px;
+  --spacing-scale-10: 10px;
+  --spacing-scale-15: 15px;
+  --spacing-scale-20: 20px;
+  --spacing-scale-25: 25px;
+
+  /* Radius */
+  --radius-container-medium: 12px;
+  --radius-control-large: 14px;
+  --radius-control-full: 9999px;
+
+  /* Effect */
+  --elevation-raised-small: 0 1px 3px 0 #00000038;
+
+  /* Typography (Figma Text Styles) */
+  --font-family-base: 'Asta Sans', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+
+  /* Layout (Figma 프레임 실측값, 토큰 아님) */
+  --layout-sidebar-width: 76px;
+  --layout-content-width: 756px;
+
+  /* Interaction (디자인 미정의 → CLAUDE.md 규칙) */
+  --focus-ring: 0 0 0 2px var(--surface-neutral-secondary), 0 0 0 4px var(--surface-brand-primary);
+}

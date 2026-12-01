@@ -1,0 +1,169 @@
+/* Figma: Content 756 × 891 @ top 70, Disclaimer 하단 25 */
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 70px 16px 25px;
+  gap: 20px;
+}
+
+.content {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: var(--layout-content-width);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-25);
+}
+
+.conversation {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-25);
+  /* 대화가 짧을 때 아래(입력창 쪽)에 붙도록 */
+  justify-content: flex-start;
+  scrollbar-width: thin;
+}
+
+.conversation > :first-child {
+  margin-top: auto;
+}
+
+.empty {
+  color: var(--foreground-neutral-tertiary);
+  text-align: center;
+}
+
+.userTurn {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: 80%;
+  padding: var(--spacing-scale-10) var(--spacing-scale-15);
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+  color: var(--foreground-neutral-primary);
+  white-space: pre-wrap;
+}
+
+.aiTurn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-scale-15);
+}
+
+.aiHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  white-space: nowrap;
+}
+
+.aiName {
+  color: var(--foreground-neutral-primary);
+}
+
+.aiMeta {
+  color: var(--foreground-neutral-tertiary);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  color: var(--foreground-neutral-secondary);
+}
+
+.step img {
+  display: block;
+}
+
+.pulse {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}
+
+.summary {
+  color: var(--foreground-neutral-secondary);
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-scale-10);
+}
+
+.disclaimer {
+  flex-shrink: 0;
+}
+
+/* 데이터 표 (미설계 영역) */
+.tables {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-10);
+  width: 100%;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-scale-10);
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+  overflow: hidden;
+  color: var(--foreground-neutral-primary);
+}
+
+.table caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: var(--spacing-scale-05);
+  color: var(--foreground-neutral-secondary);
+}
+
+.table th,
+.table td {
+  padding: 6px var(--spacing-scale-10);
+  text-align: right;
+  border-bottom: 1px solid var(--border-neutral-secondary);
+}
+
+.table th {
+  color: var(--foreground-neutral-secondary);
+  font-weight: 500;
+}
+
+.table th[scope='row'] {
+  text-align: left;
+}
+
+.table tr:last-child > * {
+  border-bottom: 0;
+}

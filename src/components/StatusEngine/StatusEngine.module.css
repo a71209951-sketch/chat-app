@@ -1,0 +1,12 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  color: var(--foreground-neutral-secondary);
+  white-space: nowrap;
+}
+
+.status img {
+  display: block;
+  flex-shrink: 0;
+}

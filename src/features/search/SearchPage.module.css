@@ -1,0 +1,133 @@
+/* Figma: Content 756 @ top 140, Disclaimer 하단 46 */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 140px 16px 46px;
+}
+
+.content {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: var(--layout-content-width);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-25);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-15);
+  color: var(--foreground-neutral-primary);
+}
+
+.subtitle {
+  color: var(--foreground-neutral-tertiary);
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  width: 100%;
+  padding: var(--spacing-scale-10) var(--spacing-scale-10) var(--spacing-scale-10) var(--spacing-scale-20);
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+  transition: border-color 0.15s ease;
+}
+
+.searchBar:focus-within,
+.filled {
+  border-color: var(--border-neutral-strong);
+}
+
+.field {
+  flex: 1 0 0;
+  min-width: 0;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--foreground-neutral-primary);
+}
+
+.field::placeholder {
+  color: var(--foreground-neutral-secondary);
+}
+
+.field:disabled::placeholder {
+  color: var(--foreground-neutral-tertiary);
+}
+
+.field:focus-visible {
+  box-shadow: none;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-25);
+  width: 100%;
+}
+
+.section,
+.keywordSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-10);
+  width: 100%;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-scale-10);
+  white-space: nowrap;
+}
+
+.sectionTitle {
+  color: var(--foreground-neutral-secondary);
+}
+
+.updatedAt {
+  color: var(--foreground-neutral-tertiary);
+}
+
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-scale-10);
+}
+
+/* Figma: "1  설비 가동률" — 순번과 키워드 사이 공백 2칸 */
+.chip {
+  gap: 0.6em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-scale-10);
+}
+
+.disclaimer {
+  padding-top: 40px;
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .searchBar {
+    flex-wrap: wrap;
+  }
+}

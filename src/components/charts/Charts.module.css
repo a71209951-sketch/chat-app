@@ -1,0 +1,51 @@
+/* 막대 최댓값 라벨이 차트 영역 위로 넘치는 Figma 배치를 위해 */
+.overflowVisible :global(.recharts-surface) {
+  overflow: visible;
+}
+
+.pieArea {
+  position: relative;
+  height: 100px;
+}
+
+/* Figma: Pie left 40, Legend left 190 / top 12 */
+.pie {
+  position: absolute !important;
+  top: 0;
+  left: 40px;
+}
+
+.legend {
+  position: absolute;
+  top: 12px;
+  left: 190px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-10);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  height: 18px;
+  white-space: nowrap;
+}
+
+.legendDot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-control-full);
+  flex-shrink: 0;
+}
+
+.legendName {
+  color: var(--foreground-neutral-secondary);
+}
+
+.legendValue {
+  color: var(--foreground-neutral-primary);
+}

@@ -1,0 +1,127 @@
+.composer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-scale-10);
+  width: 100%;
+  min-height: 158px;
+  padding: var(--spacing-scale-20) var(--spacing-scale-20) var(--spacing-scale-20) var(--spacing-scale-25);
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+  transition: border-color 0.15s ease;
+}
+
+.composer:focus-within {
+  border-color: var(--border-neutral-strong);
+}
+
+.disabled {
+  border-color: var(--border-neutral-secondary);
+}
+
+.topRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-scale-10);
+}
+
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 42px;
+  max-height: 240px;
+  padding: 5px 0 0;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--foreground-neutral-primary);
+  field-sizing: content;
+}
+
+.input::placeholder {
+  color: var(--foreground-neutral-secondary);
+}
+
+.input:disabled::placeholder {
+  color: var(--foreground-neutral-tertiary);
+}
+
+.input:focus-visible {
+  box-shadow: none;
+}
+
+.bottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+}
+
+.send {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+}
+
+.counter {
+  color: var(--foreground-neutral-tertiary);
+}
+
+.sendButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control-full);
+  background: var(--surface-brand-primary);
+  transition: filter 0.15s ease;
+}
+
+.sendButton:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.sendButton:disabled {
+  background: var(--surface-neutral-primary);
+}
+
+.files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-scale-05);
+}
+
+.fileChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-scale-05);
+  height: 28px;
+  max-width: 240px;
+  padding: 0 var(--spacing-scale-10);
+  background: var(--surface-neutral-tertiary);
+  border-radius: var(--radius-control-full);
+  color: var(--foreground-neutral-secondary);
+}
+
+.fileName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileRemove {
+  color: var(--foreground-neutral-tertiary);
+  line-height: 1;
+}
