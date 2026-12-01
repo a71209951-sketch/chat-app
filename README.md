@@ -1,5 +1,7 @@
 # 분석 어시스턴트 채팅 앱
 
+**🔗 데모: https://a71209951-sketch.github.io/chat-app/**
+
 Figma 시안을 바탕으로 만든 제조·현장 데이터 분석 어시스턴트의 프론트엔드입니다.
 질문을 입력하면 분석 답변과 그래프 제안을 보여주고, 만들어 둔 그래프를 검색할 수 있습니다.
 
@@ -38,6 +40,8 @@ npm run lint
 ```
 
 URL로 시작 화면을 고를 수 있습니다: `?view=home|chat|search`, `?layout=grid|carousel|accordion`
+
+배포: `main` 브랜치에 push하면 GitHub Actions([deploy-pages.yml](.github/workflows/deploy-pages.yml))가 린트·빌드 후 GitHub Pages에 자동 배포합니다. 데모 주소에서도 `?view=search` 같은 파라미터를 쓸 수 있습니다.
 
 개발 모드에서는 화면 오른쪽 아래 `DEV` 패널로 그래프 배치 전환, 분석 엔진 연결 끊김, 검색 오류(500)를 시뮬레이션할 수 있습니다. 프로덕션 빌드에는 포함되지 않습니다.
 
